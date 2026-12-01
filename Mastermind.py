@@ -1,53 +1,42 @@
 from random import randrange
-
-# difficulty = input("Kies moeilijkheids level: easy, medium, hard: ")
-difficulty = ("medium")
+keer = 0
+# Moeilijksheidgraad
+difficulty = input("Kies moeilijkheids level: easy, medium, hard: ")
 if difficulty == "easy":
     geheimCode = randrange(100, 1000)
+    length = 3
 elif difficulty == "medium":
     geheimCode = randrange(1000, 10000)
+    length = 4
 elif difficulty == "hard":
     geheimCode = randrange(10000, 100000)
-else:
-    print("Invalid difficulty")
+    length = 5
 
-keer = 0
+else:
+    geheimCode = randrange(100, 1000)
+    print("geen goeie diffculty")
+    length = 4
+
+
 while True:
 
-    print(geheimCode)
     geheimCodeStr = str(geheimCode)
-    codeSpeler = input("Voer een getal in: ")
+    codeSpeler = input(f"Voer een getal in van {length} cijfers: ")
     keer += 1
 
 
     if codeSpeler == (geheimCodeStr):
-        print("nummer geraden na",keer, "keer")
-        if keer == 1:
-            print("cheater...")
+        print(f"nummer geraden na {keer} keer")
         break
     else:
-        codelist = list(codeSpeler)
-        # print(codelist)
-        length = len(codelist)
-        if length == 4:
-            if codelist[0] == geheimCodeStr[0]:
-                eerste = geheimCodeStr[0]
+        for i in range(length):
+            if codeSpeler[i] == geheimCodeStr[i]:
+                print(codeSpeler[i], "✅")
+            elif codeSpeler[i] in geheimCodeStr:
+                print(codeSpeler[i], "🟡")
             else:
-                eerste = "x"
-            if codelist[1] == geheimCodeStr[1]:
-                tweede = geheimCodeStr[1]
-            else:
-                tweede = "x"
-            if codelist[2] == geheimCodeStr[2]:
-                derde = geheimCodeStr[2]
-            else:
-                derde = "x"
-            if codelist[3] == geheimCodeStr[3]:
-                vierde = geheimCodeStr[3]
-            else:
-                vierde = "x"
+                print(codeSpeler[i], "❌")
 
-            print(eerste, tweede, derde, vierde)
 
 
 
