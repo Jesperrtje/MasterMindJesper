@@ -1,2 +1,1 @@
-# MasterMindJesper
-mastermind van jesper
+Dit is mijn mastermind gemaakt door Jesper K.
